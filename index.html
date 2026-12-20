@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compound Interest Study Calculator</title>
+<style>body{font-family:Arial,sans-serif;max-width:640px;margin:40px auto;padding:0 16px;line-height:1.5}input,select,textarea{display:block;width:100%;padding:10px;margin:6px 0 14px;box-sizing:border-box}button{padding:10px 18px;cursor:pointer}#result{font-weight:bold;margin-top:18px}</style>
+</head>
+<body>
+<h1>Compound Interest Study Calculator</h1>
+<p>Compound interest is calculated on the starting amount plus interest already earned.</p>
+<label>Starting amount <input id="p" type="number" step="any" min="0" value="1000"></label>
+<label>Annual interest rate (%) <input id="rate" type="number" step="any" value="5"></label>
+<label>Years <input id="years" type="number" step="any" min="0" value="3"></label>
+<label>Times interest is added each year <input id="n" type="number" step="1" min="1" value="1"></label>
+<button id="go">Calculate</button>
+<p id="result" aria-live="polite"></p>
+<script>
+document.getElementById('go').onclick=function(){
+var p=Number(document.getElementById('p').value),rate=Number(document.getElementById('rate').value),years=Number(document.getElementById('years').value),n=Number(document.getElementById('n').value),r=document.getElementById('result');
+if(!(p>=0)||!isFinite(rate)||!(years>=0)||!(n>=1)){r.textContent='Enter a starting amount, rate, years and at least one compounding period each year.';return;}
+var total=p*Math.pow(1+rate/(100*n),n*years);
+r.textContent='Final amount = '+total.toFixed(2)+' | Interest earned = '+(total-p).toFixed(2);
+};
+</script>
+</body>
+</html>
